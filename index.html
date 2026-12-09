@@ -234,7 +234,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Selected work</div>
-      <h2>Eight shipped systems, one throughline</h2>
+      <h2>Ten shipped systems, one throughline</h2>
       <p>From an in-progress AI-graded LMS to a legacy ERP kept alive with AI-assisted refactoring — the featured builds below show the range. The rest is client and consulting work.</p>
     </div>
 
@@ -242,7 +242,7 @@
       <div class="card-path">~/projects/<b>nlite</b> · May 2026 – Present</div>
       <span class="role-tag"><span class="dot" style="width:6px;height:6px;margin-right:5px;"></span>In progress · Flagship build</span>
       <h3>Nlite — Cognitive Assessment Platform</h3>
-      <p class="desc">Architected end-to-end: a React Native app, two Vue 3 dashboards, and a Node.js/Hapi.js microservices backend with dual PostgreSQL/MongoDB. Built the AI layer — Gemini + Sarvam pipelines for report generation, OCR essay grading, and speech scoring — with a deterministic safety validator on every AI-written report.</p>
+      <p class="desc">Main full-stack contributor (1,000+ commits) to a live learning-support platform — 14 gamified cognitive-assessment games that flag markers of dyslexia, dyscalculia and dysgraphia, on the App Store and Google Play with 500+ families. React Native app, two Vue 3 dashboards, Hapi.js microservices on PostgreSQL/MongoDB, plus the AI layer: Gemini + Sarvam pipelines for report generation, OCR essay grading and speech scoring, with a deterministic safety validator on every AI-written report.</p>
       <button class="toggle" onclick="toggleMore('nlite')">+ read the full breakdown</button>
       <div class="more" id="more-nlite">
         <ul>
@@ -250,12 +250,17 @@
           <li>Speech scoring: Sarvam AI speech-to-text + a hybrid LCS-diff/Gemini semantic reconciliation to fairly score paraphrased answers.</li>
           <li>20+ real-time cognitive games on a dedicated scoring microservice, with an AES-256-encrypted, mathjs-based formula interpreter and async Bull/Redis processing.</li>
           <li>Wati (WhatsApp Business API) integration to deliver CBCL assessments directly to parents.</li>
-          <li>Docker/GitHub Actions CI/CD with path-filtered deploys to AWS EC2, plus k6 load/stress/soak test suites.</li>
+          <li>RBAC redesign end to end for 5 roles with school, module and class data scoping; a route-policy registry stops any service from starting if an endpoint has no access policy (79 live role/route checks).</li>
+          <li>Nlite Store, built from scratch: multi-vendor marketplace with vendor onboarding, kits, orders, refunds, GST invoices (PDF), Razorpay and Excel/ZIP bulk upload.</li>
+          <li>Stale-while-revalidate report snapshots cut overview load from 16 s to 1 s and report-config saves from 98 s to 1.8 s; a media library (S3/CloudFront) indexed ~1,760 files and found 1,000+ duplicates.</li>
+          <li>React Native handwriting-capture app with edge-detection scanning, auto-crop and retrying uploads.</li>
+          <li>Quality engineering: 945-test admin-panel suite plus 245 Playwright E2E tests, backend contract/role-by-route/load suites, k6 stress/soak tests, and security audits logging 70+ issues.</li>
+          <li>Docker/GitHub Actions CI/CD with path-filtered deploys to AWS EC2 and automatic DB migrations.</li>
         </ul>
       </div>
       <div class="chips">
         <span class="chip">React Native</span><span class="chip">Vue 3</span><span class="chip">Hapi.js</span>
-        <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Gemini API</span><span class="chip">Sarvam AI</span>
+        <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Gemini API</span><span class="chip">Sarvam AI</span><span class="chip">AWS</span>
       </div>
     </article>
 
@@ -306,6 +311,15 @@
 
     <div class="proj-grid">
       <article class="card">
+        <div class="card-path">~/projects/<b>my-silver-surfer</b> · Sep – Nov 2026</div>
+        <h3>My Silver Surfer</h3>
+        <p class="desc">AI-assisted platform for older adults (Samiteon client project), launched in about 7 weeks: 137 REST endpoints, 23 entities, 229 backend tests. Integrated the Python/LangGraph AI assistant and the Strapi CMS built by other teams, with Keycloak auth, a community module and admin tools. Deployed on Google Cloud Run and Cloud SQL.</p>
+        <div class="chips">
+          <span class="chip">React 19</span><span class="chip">NestJS</span><span class="chip">PostgreSQL</span><span class="chip">Keycloak</span><span class="chip">Google Cloud</span>
+        </div>
+      </article>
+
+      <article class="card">
         <div class="card-path">~/projects/<b>kardify</b> · Aug 2024</div>
         <h3>Kardify</h3>
         <p class="desc">4-app automotive e-commerce system — API, Next.js storefront, Next.js admin, React Native — with vehicle-fit product discovery and voice-enabled search. Full stack deployed on AWS EC2.</p>
@@ -315,8 +329,8 @@
       </article>
 
       <article class="card">
-        <div class="card-path">~/projects/<b>the-manaha</b> · Jul 2026</div>
-        <h3>The Manaha</h3>
+        <div class="card-path">~/projects/<b>your-mind-space</b> · Jul 2026</div>
+        <h3>Your Mind Space</h3>
         <p class="desc">Healthcare practice site with a custom PHP admin CMS — bcrypt auth, JSON flat-file storage, full CRUD for blog and events.</p>
         <div class="chips">
           <span class="chip">PHP</span><span class="chip">JS</span><span class="chip">Custom CMS</span>
@@ -372,13 +386,13 @@
       <h2>What I actually build with</h2>
     </div>
     <div class="skill-manifest">
-      <div class="skill-row"><div class="k">backend</div><div class="v"><b>Node.js, Express, Hapi.js, PHP, CodeIgniter, TypeScript</b> — REST API design, microservices, Sequelize (PostgreSQL), Mongoose (MongoDB), MySQL, raw pg, Joi/Zod validation, JWT/OTP auth, Bull/Redis queues, node-cron</div></div>
-      <div class="skill-row"><div class="k">frontend</div><div class="v"><b>Vue 3, React 18, Next.js, TypeScript</b> — Pinia, PrimeVue, Radix UI, TanStack Query, Tailwind CSS, React Hook Form, Monaco Editor, Bootstrap/AdminLTE, Chart.js, Recharts</div></div>
+      <div class="skill-row"><div class="k">backend</div><div class="v"><b>Node.js, Express, NestJS, Hapi.js, PHP, CodeIgniter, TypeScript</b> — REST API design, microservices, Sequelize/TypeORM (PostgreSQL), Mongoose (MongoDB), MySQL, raw pg, Keycloak (OIDC/JWT), Jest/Supertest, Joi/Zod validation, JWT/OTP auth, Bull/Redis queues, node-cron</div></div>
+      <div class="skill-row"><div class="k">frontend</div><div class="v"><b>Vue 3, React 18/19, Next.js, TypeScript</b> — Pinia, PrimeVue, Radix UI, TanStack Query, Tailwind CSS (v4), React Hook Form, Monaco Editor, Bootstrap/AdminLTE, Chart.js, Recharts</div></div>
       <div class="skill-row"><div class="k">mobile</div><div class="v"><b>React Native</b> — Redux Toolkit, React Navigation, native camera/audio, offline-first sync, voice search</div></div>
-      <div class="skill-row"><div class="k">ai / llm</div><div class="v"><b>Google Gemini API, Groq SDK, Claude Code</b> — prompt engineering, structured JSON-schema outputs, safety guardrails, Sarvam AI speech-to-text, AWS Textract OCR, RAG pipelines (FAISS, vector DB), Python</div></div>
+      <div class="skill-row"><div class="k">ai / llm</div><div class="v"><b>Google Gemini API, Groq SDK, Claude Code</b> — prompt engineering, structured JSON-schema outputs, safety guardrails, AI-service/assistant integration, Web Speech API, Sarvam AI speech-to-text, AWS Textract OCR, RAG pipelines (FAISS, vector DB), Python</div></div>
       <div class="skill-row"><div class="k">data</div><div class="v"><b>PostgreSQL, MongoDB, MySQL, MS SQL Server, Redis</b> — Power BI reporting, cross-engine data migration</div></div>
-      <div class="skill-row"><div class="k">cloud / devops</div><div class="v"><b>AWS (S3, EC2, Textract), Docker</b> — GitHub Actions CI/CD, k6 load/stress/soak testing, shell scripting for cron jobs</div></div>
-      <div class="skill-row"><div class="k">integrations</div><div class="v">Razorpay, NMI, Shiprocket, DTDC, Wati (WhatsApp), WhatsApp Business Cloud API, Judge0, face-api.js, Gmail, Gravity Forms, Google Apps Script, MSG91, Google Auth, Firebase</div></div>
+      <div class="skill-row"><div class="k">cloud / devops</div><div class="v"><b>AWS (S3, EC2, Textract), Google Cloud (Cloud Run, Cloud SQL), Docker</b> — GitHub Actions CI/CD, Hetzner, Caddy/Nginx, k6 load/stress/soak testing, shell scripting for cron jobs</div></div>
+      <div class="skill-row"><div class="k">integrations</div><div class="v">Razorpay, NMI, Shiprocket, DTDC, Wati (WhatsApp), WhatsApp Business Cloud API, Judge0, face-api.js, Gmail, Gravity Forms, Google Apps Script, MSG91, Brevo (SMTP), Strapi CMS, Google Auth, Firebase</div></div>
       <div class="skill-row"><div class="k">delivery</div><div class="v">Requirement gathering &amp; estimation, SOWs, deployment checklists, incident reports, Figma, UX Pilot</div></div>
     </div>
   </div>
@@ -398,7 +412,7 @@
         <div class="tl-item">
           <div class="tl-date">MAY 2026 – PRESENT</div>
           <div class="tl-role">Nlite</div>
-          <div class="tl-detail">AI-native cognitive assessment platform</div>
+          <div class="tl-detail">Live learning-support platform, 500+ families — main full-stack contributor</div>
         </div>
         <div class="tl-item">
           <div class="tl-date">MAY 2026 – PRESENT</div>
@@ -406,8 +420,13 @@
           <div class="tl-detail">Full-stack LMS, AI-graded assessments — Senior Developer</div>
         </div>
         <div class="tl-item">
+          <div class="tl-date">SEP – NOV 2026</div>
+          <div class="tl-role">My Silver Surfer</div>
+          <div class="tl-detail">AI-assisted platform for older adults — Samiteon client project</div>
+        </div>
+        <div class="tl-item">
           <div class="tl-date">JUL 2026</div>
-          <div class="tl-role">The Manaha</div>
+          <div class="tl-role">Your Mind Space</div>
           <div class="tl-detail">Healthcare site + custom PHP CMS</div>
         </div>
         <div class="tl-item">
